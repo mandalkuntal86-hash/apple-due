@@ -690,6 +690,15 @@ img,svg,canvas{max-width:100%}
  #authBadge{font-size:.68rem}
  .tab-bar{transform:translateZ(0);will-change:transform}
  input,select,textarea{max-width:100%;width:100%}input[type=checkbox],input[type=radio]{width:auto}}
+/* iOS tap fixes */
+html{overflow-x:visible!important}
+html,body{overflow-x:clip!important;touch-action:manipulation!important;position:static!important}
+@media(max-width:760px){
+ html,body{touch-action:manipulation!important}
+ .tab-bar{transform:none!important;will-change:auto!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:#fff!important;pointer-events:auto;z-index:1000!important}
+ .tab-btn,.sub-tab{cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+ .tab-btn *{pointer-events:none}
+ .tbl-card{touch-action:auto!important}}
 /* update popup */
 #updModal{display:none;position:fixed;inset:0;z-index:100000;background:rgba(15,23,42,.62);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:20px}
 #updModal.show{display:flex}
@@ -5382,7 +5391,7 @@ try {
    Open the new file once: it publishes its BUILD to Firebase.
    Every older system then shows "Please update" and refreshes on button press. */
 (function(){
- const BUILD=2026121003, LABEL='v2026.12.10.3';
+ const BUILD=2026121004, LABEL='v2026.12.10.4';
  const $=id=>document.getElementById(id);
  let remote=0, remoteLabel='', ref=null;
  $('updOld').textContent=LABEL;
@@ -5418,6 +5427,18 @@ try {
    });
   }catch(e){ console.warn('[update-check]',e); }
  })();
+})();
+</script>
+<script>
+/* iOS: make tab taps always register */
+(function(){
+ function bind(sel){document.querySelectorAll(sel).forEach(function(b){
+  var moved=false;
+  b.addEventListener('touchstart',function(){moved=false;},{passive:true});
+  b.addEventListener('touchmove',function(){moved=true;},{passive:true});
+  b.addEventListener('touchend',function(e){ if(moved)return; e.preventDefault(); b.click(); });
+ });}
+ bind('.tab-bar .tab-btn'); bind('.sub-tab-bar .sub-tab');
 })();
 </script>
 </body>
