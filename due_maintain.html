@@ -3,7 +3,7 @@
 <head>
 <meta name="theme-color" content="#0f1b3d"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>Apple Resale & Card Management</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <!-- Firebase SDK (compat - works reliably in plain HTML files) -->
@@ -674,6 +674,22 @@ tr:hover td{background:#f4f7ff!important}
  .overlay{align-items:flex-end;padding:0}.overlay .modal{border-radius:22px 22px 0 0;max-width:none}}
 @media(min-width:1100px){.fg{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* mobile lock: no sideways drift, no floating */
+html,body{width:100%;max-width:100%;overflow-x:hidden;overscroll-behavior-x:none;position:relative}
+body{min-height:100vh;min-height:100dvh}
+.main,.box,.box-body,.tbl-card,.two-col>*,.dash-grid>*,.fg>*,.f,.sub-panel,.tab-panel{min-width:0;max-width:100%}
+img,svg,canvas{max-width:100%}
+@media(max-width:760px){
+ html,body{overflow-x:hidden;touch-action:pan-y}
+ .tbl-card{overflow-x:auto;overscroll-behavior-x:contain;touch-action:pan-x pan-y}
+ .fg{grid-template-columns:1fr 1fr}.two-col,.dash-grid{grid-template-columns:1fr}
+ header{padding-left:12px;padding-right:12px}
+ header>div:last-child{gap:6px!important;min-width:0;flex-shrink:1}
+ .logo svg{height:26px}.ver-btn{padding:4px 8px;font-size:.65rem}
+ .conn-indicator{padding:4px 8px!important;font-size:.7rem!important}
+ #authBadge{font-size:.68rem}
+ .tab-bar{transform:translateZ(0);will-change:transform}
+ input,select,textarea{max-width:100%;width:100%}input[type=checkbox],input[type=radio]{width:auto}}
 /* update popup */
 #updModal{display:none;position:fixed;inset:0;z-index:100000;background:rgba(15,23,42,.62);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:20px}
 #updModal.show{display:flex}
@@ -5366,7 +5382,7 @@ try {
    Open the new file once: it publishes its BUILD to Firebase.
    Every older system then shows "Please update" and refreshes on button press. */
 (function(){
- const BUILD=2026121002, LABEL='v2026.12.10.2';
+ const BUILD=2026121003, LABEL='v2026.12.10.3';
  const $=id=>document.getElementById(id);
  let remote=0, remoteLabel='', ref=null;
  $('updOld').textContent=LABEL;
