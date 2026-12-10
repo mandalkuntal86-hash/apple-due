@@ -1,8 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta name="theme-color" content="#0f1b3d"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
 <title>Apple Resale & Card Management</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <!-- Firebase SDK (compat - works reliably in plain HTML files) -->
@@ -597,55 +598,81 @@ hr.d{border:none;border-top:1.5px dashed var(--gray-200);margin:10px 0;}
 </style>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
 <style id="comfort-theme">
-:root{--gray-400:#94a3b8;--gray-800:#1e293b;--blue-300:#93c5fd;--radius:14px;
---shadow-sm:0 1px 2px rgba(15,23,42,.05);--shadow:0 6px 20px rgba(15,23,42,.07);--ink:#1e293b;--line:#e5eaf3}
+:root{--font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable","Segoe UI",Roboto,"Inter",sans-serif;
+--blue-900:#0f1b3d;--blue-800:#16296b;--blue-700:#1f55e0;--blue-600:#2f6bff;--blue-500:#4f83ff;--blue-400:#7aa2ff;
+--blue-200:#cfdcff;--blue-100:#e3ebff;--blue-50:#f1f5ff;--gray-400:#94a3b8;--gray-800:#1e293b;--blue-300:#9db8ff;
+--radius:18px;--line:#e6ebf5;--bg:#f2f4f9;--ink:#18233b;
+--shadow-sm:0 1px 2px rgba(16,30,70,.05),0 2px 8px rgba(16,30,70,.04);--shadow:0 8px 28px rgba(16,30,70,.09);
+--hdr:56px;--safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px)}
+*{-webkit-tap-highlight-color:transparent;scrollbar-width:thin;scrollbar-color:#c3cde3 transparent}
 html{font-size:16px;-webkit-text-size-adjust:100%}
-body{background:#f3f6fb;color:var(--ink);line-height:1.55;font-size:1rem}
-header{height:60px;padding:0 24px;background:#14213d;box-shadow:0 1px 0 rgba(255,255,255,.06)}
-.tab-bar{top:60px;gap:6px;padding:10px 24px;background:#fff;border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap;scrollbar-width:none;box-shadow:none}
-.tab-bar::-webkit-scrollbar,.sub-tab-bar::-webkit-scrollbar{display:none}
-.tab-btn{padding:11px 20px;font-size:.95rem;border:none;border-radius:999px;margin:0;color:#475569;background:transparent;min-height:44px}
-.tab-btn.active{background:var(--blue-600);color:#fff;border:none}
-.tab-btn:hover:not(.active){background:#eef3fd;color:var(--blue-700)}
-.main{max-width:1320px;padding:26px 24px 60px}
-.sub-tab-bar{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;padding:6px;background:#fff;border:1px solid var(--line);border-radius:14px;scrollbar-width:none;margin-bottom:24px}
-.sub-tab{padding:10px 18px;font-size:.92rem;white-space:nowrap;border-radius:10px;min-height:42px;flex:0 0 auto}
-.sub-tab.active{background:var(--blue-600);color:#fff;box-shadow:none}
-.sub-tab:hover:not(.active){background:#eef3fd}
-.box,.tbl-card,.s-card,.cl-card,.bill-pay-card{border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm)}
-.box-head,.tbl-top{padding:15px 20px}.box-body{padding:20px}
-.box-title,.tbl-title{font-size:1rem;font-weight:700}
-.sec-head{font-size:1.05rem;font-weight:700;margin-bottom:16px}
-.summary-grid{gap:16px;margin-bottom:26px}.s-card{padding:20px 22px}
-.s-label{font-size:.8rem;text-transform:none;letter-spacing:0;color:#64748b;font-weight:600}
-.s-value{font-size:1.85rem;font-weight:800}.s-sub{font-size:.8rem;color:#64748b}
-.fg{gap:16px}label{font-size:.82rem;font-weight:600;color:#475569}
-input,select,textarea{min-height:44px;padding:10px 13px;font-size:1rem;border:1.5px solid #d5dce8;border-radius:10px;background:#fff}
-input:focus,select:focus,textarea:focus{border-color:var(--blue-500);box-shadow:0 0 0 3px rgba(59,130,246,.18)}
+body{background:var(--bg);color:var(--ink);line-height:1.55;font-family:var(--font);-webkit-font-smoothing:antialiased;touch-action:manipulation;font-variant-numeric:tabular-nums}
+/* header */
+header{height:calc(var(--hdr) + var(--safe-t));padding:var(--safe-t) max(20px,env(safe-area-inset-right)) 0 max(20px,env(safe-area-inset-left));
+ background:linear-gradient(120deg,#0f1b3d,#1b3a8f);box-shadow:0 4px 24px rgba(15,27,61,.25)}
+.logo svg{height:32px}
+/* main nav: segmented on desktop */
+.tab-bar{top:calc(var(--hdr) + var(--safe-t));background:rgba(242,244,249,.85);backdrop-filter:saturate(180%) blur(14px);-webkit-backdrop-filter:saturate(180%) blur(14px);
+ border:none;box-shadow:none;padding:14px max(24px,env(safe-area-inset-left)) 4px;gap:8px;overflow-x:auto;scrollbar-width:none}
+.tab-btn{margin:0;border:none;border-radius:12px;padding:11px 20px;min-height:46px;font:600 .95rem var(--font);color:#51607e;background:#fff;box-shadow:var(--shadow-sm);white-space:nowrap}
+.tab-btn.active{background:var(--blue-600);color:#fff;box-shadow:0 6px 16px rgba(47,107,255,.35)}
+.tab-btn:hover:not(.active){background:#fff;color:var(--blue-700)}
+.main{max-width:1360px;padding:18px max(24px,env(safe-area-inset-left)) 60px}
+/* sub nav */
+.sub-tab-bar{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:4px;padding:5px;margin-bottom:22px;background:#e7ebf4;border:none;border-radius:14px;scrollbar-width:none}
+.sub-tab{flex:0 0 auto;min-height:42px;padding:9px 18px;border-radius:10px;font:600 .9rem var(--font);color:#51607e;white-space:nowrap}
+.sub-tab.active{background:#fff;color:var(--blue-700);box-shadow:0 2px 8px rgba(16,30,70,.12)}
+.sub-tab:hover:not(.active){background:rgba(255,255,255,.6)}
+/* cards */
+.box,.tbl-card,.s-card,.cl-card,.bill-pay-card,.rcpt-paper{border:none;border-radius:var(--radius);box-shadow:var(--shadow-sm);background:#fff}
+.box-head,.tbl-top{padding:16px 20px;border-bottom:1px solid var(--line)}.box-body{padding:20px}
+.box-title,.tbl-title,.sec-head{font-size:1.02rem;font-weight:700;color:var(--ink)}
+.sec-head{border:none;margin-bottom:14px}
+.summary-grid{gap:14px;margin-bottom:24px}
+.s-card{padding:20px 22px;border-left:5px solid var(--blue-500)}
+.s-label{font-size:.8rem;text-transform:none;letter-spacing:0;font-weight:600;color:#64748b}
+.s-value{font-size:1.9rem;font-weight:800;letter-spacing:-.5px}.s-sub{font-size:.8rem;color:#64748b}
+/* forms */
+.fg{gap:16px}label{font-size:.82rem;font-weight:600;color:#51607e}
+input,select,textarea{min-height:46px;padding:10px 14px;font:400 1rem var(--font);color:var(--ink);background:#f7f9fd;border:1.5px solid #dde4f1;border-radius:12px}
+input:focus,select:focus,textarea:focus{background:#fff;border-color:var(--blue-500);box-shadow:0 0 0 4px rgba(79,131,255,.18)}
 input[type=checkbox],input[type=radio]{min-height:0}
-.srch{min-height:42px;width:240px;font-size:.95rem}
-.btn{min-height:44px;padding:10px 22px;font-size:.95rem;border-radius:10px}
-.btn-sm{min-height:36px;padding:6px 14px;font-size:.84rem}
-:focus-visible{outline:3px solid rgba(37,99,235,.45);outline-offset:2px}
+.srch{min-height:44px;width:250px}
+.btn{min-height:46px;padding:10px 22px;border-radius:12px;font:700 .95rem var(--font);transition:transform .12s,box-shadow .18s,background .18s}
+.btn:active,.tab-btn:active,.sub-tab:active,.pill:active{transform:scale(.96)}
+.btn-blue{background:linear-gradient(180deg,#4a82ff,#2f6bff)}
+.btn-sm{min-height:36px;padding:6px 14px;font-size:.84rem;border-radius:10px}
+:focus-visible{outline:3px solid rgba(47,107,255,.5);outline-offset:2px}
+/* tables */
 table{font-size:.95rem}
-thead tr{background:#1e2a4a}
-th{padding:13px 16px;font-size:.8rem;text-transform:none;letter-spacing:.2px;font-weight:600;position:sticky;top:0}
-td{padding:14px 16px;border-top:1px solid #edf1f8}
-tbody tr:nth-child(even) td{background:#fafcff}
-tr:hover td{background:#eef4ff!important}
-.badge{font-size:.78rem;padding:3px 11px;border-radius:999px;font-weight:600}
-.pill{padding:8px 16px;font-size:.85rem;font-family:var(--font)}
-.party-due-row,.recent-row{padding:13px 16px;border-radius:12px}
-.party-due-name,.recent-party{font-size:.98rem}
-.modal{padding:30px;border-radius:18px;max-width:520px}
-.toast{left:50%;right:auto;bottom:28px;transform:translate(-50%,70px);font-size:.95rem}
-.toast.show{transform:translate(-50%,0)}
+thead tr{background:#eef2fb}
+th{padding:13px 16px;color:#51607e;font-size:.78rem;text-transform:none;letter-spacing:.2px;font-weight:700;position:sticky;top:0;background:#eef2fb}
+td{padding:14px 16px;border-top:1px solid #eef1f8}
+tr:hover td{background:#f4f7ff!important}
+.p-name{color:var(--ink)}
+.badge{font-size:.78rem;padding:3px 11px;border-radius:999px;font-weight:700}
+.pill{padding:9px 16px;font:600 .85rem var(--font);border-radius:999px}
+.party-due-row,.recent-row{padding:14px 16px;border-radius:14px}
+.modal{padding:30px;border-radius:22px;max-width:520px}
+.toast{left:50%;right:auto;bottom:28px;border-radius:14px;transform:translate(-50%,70px)}.toast.show{transform:translate(-50%,0)}
 .tab-panel{animation:none}
-@media(max-width:700px){
- header{padding:0 14px}.tab-bar{padding:8px 12px;top:60px}.main{padding:16px 12px 48px}
- .summary-grid{grid-template-columns:1fr 1fr;gap:10px}.s-card{padding:14px}.s-value{font-size:1.4rem}
- .box-body{padding:14px}.srch{width:100%}.btn{flex:1 1 auto;justify-content:center}
- td,th{padding:11px 12px}.header-date{display:none}}
+/* phone / tablet: iOS-Android style bottom navigation */
+@media(max-width:760px){
+ body{padding-bottom:calc(76px + var(--safe-b))}
+ .header-date{display:none}
+ .tab-bar{position:fixed;top:auto;bottom:0;left:0;right:0;z-index:250;display:grid;grid-template-columns:repeat(3,1fr);gap:0;
+  padding:6px 8px calc(6px + var(--safe-b));background:rgba(255,255,255,.92);border-top:1px solid var(--line);overflow:visible}
+ .tab-btn{flex-direction:column;justify-content:center;gap:2px;padding:6px 4px;min-height:54px;font-size:.68rem;line-height:1.2;white-space:normal;text-align:center;background:transparent;box-shadow:none;color:#6b7893;border-radius:12px}
+ .tab-btn.active{background:var(--blue-50);color:var(--blue-700);box-shadow:none}
+ .main{padding:14px 12px 24px}
+ .summary-grid{grid-template-columns:1fr 1fr;gap:10px}.s-card{padding:14px 14px 14px 16px}.s-value{font-size:1.4rem}
+ .box-body{padding:14px}.box-head,.tbl-top{padding:13px 14px}.srch{width:100%}
+ .btn{flex:1 1 auto;justify-content:center}.f-actions .btn{min-height:48px}
+ .tbl-card table{min-width:640px}td,th{padding:12px 12px}
+ .toast{bottom:calc(84px + var(--safe-b))}
+ .modal{padding:22px;max-height:88vh;overflow:auto}
+ .overlay{align-items:flex-end;padding:0}.overlay .modal{border-radius:22px 22px 0 0;max-width:none}}
+@media(min-width:1100px){.fg{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 /* update popup */
 #updModal{display:none;position:fixed;inset:0;z-index:100000;background:rgba(15,23,42,.62);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:20px}
@@ -5339,7 +5366,7 @@ try {
    Open the new file once: it publishes its BUILD to Firebase.
    Every older system then shows "Please update" and refreshes on button press. */
 (function(){
- const BUILD=2026121001, LABEL='v2026.12.10';
+ const BUILD=2026121002, LABEL='v2026.12.10.2';
  const $=id=>document.getElementById(id);
  let remote=0, remoteLabel='', ref=null;
  $('updOld').textContent=LABEL;
