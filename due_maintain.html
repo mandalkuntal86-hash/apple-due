@@ -595,6 +595,70 @@ hr.d{border:none;border-top:1.5px dashed var(--gray-200);margin:10px 0;}
   th,td{padding:6px 6px;}
 }
 </style>
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
+<style id="comfort-theme">
+:root{--gray-400:#94a3b8;--gray-800:#1e293b;--blue-300:#93c5fd;--radius:14px;
+--shadow-sm:0 1px 2px rgba(15,23,42,.05);--shadow:0 6px 20px rgba(15,23,42,.07);--ink:#1e293b;--line:#e5eaf3}
+html{font-size:16px;-webkit-text-size-adjust:100%}
+body{background:#f3f6fb;color:var(--ink);line-height:1.55;font-size:1rem}
+header{height:60px;padding:0 24px;background:#14213d;box-shadow:0 1px 0 rgba(255,255,255,.06)}
+.tab-bar{top:60px;gap:6px;padding:10px 24px;background:#fff;border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap;scrollbar-width:none;box-shadow:none}
+.tab-bar::-webkit-scrollbar,.sub-tab-bar::-webkit-scrollbar{display:none}
+.tab-btn{padding:11px 20px;font-size:.95rem;border:none;border-radius:999px;margin:0;color:#475569;background:transparent;min-height:44px}
+.tab-btn.active{background:var(--blue-600);color:#fff;border:none}
+.tab-btn:hover:not(.active){background:#eef3fd;color:var(--blue-700)}
+.main{max-width:1320px;padding:26px 24px 60px}
+.sub-tab-bar{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;padding:6px;background:#fff;border:1px solid var(--line);border-radius:14px;scrollbar-width:none;margin-bottom:24px}
+.sub-tab{padding:10px 18px;font-size:.92rem;white-space:nowrap;border-radius:10px;min-height:42px;flex:0 0 auto}
+.sub-tab.active{background:var(--blue-600);color:#fff;box-shadow:none}
+.sub-tab:hover:not(.active){background:#eef3fd}
+.box,.tbl-card,.s-card,.cl-card,.bill-pay-card{border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm)}
+.box-head,.tbl-top{padding:15px 20px}.box-body{padding:20px}
+.box-title,.tbl-title{font-size:1rem;font-weight:700}
+.sec-head{font-size:1.05rem;font-weight:700;margin-bottom:16px}
+.summary-grid{gap:16px;margin-bottom:26px}.s-card{padding:20px 22px}
+.s-label{font-size:.8rem;text-transform:none;letter-spacing:0;color:#64748b;font-weight:600}
+.s-value{font-size:1.85rem;font-weight:800}.s-sub{font-size:.8rem;color:#64748b}
+.fg{gap:16px}label{font-size:.82rem;font-weight:600;color:#475569}
+input,select,textarea{min-height:44px;padding:10px 13px;font-size:1rem;border:1.5px solid #d5dce8;border-radius:10px;background:#fff}
+input:focus,select:focus,textarea:focus{border-color:var(--blue-500);box-shadow:0 0 0 3px rgba(59,130,246,.18)}
+input[type=checkbox],input[type=radio]{min-height:0}
+.srch{min-height:42px;width:240px;font-size:.95rem}
+.btn{min-height:44px;padding:10px 22px;font-size:.95rem;border-radius:10px}
+.btn-sm{min-height:36px;padding:6px 14px;font-size:.84rem}
+:focus-visible{outline:3px solid rgba(37,99,235,.45);outline-offset:2px}
+table{font-size:.95rem}
+thead tr{background:#1e2a4a}
+th{padding:13px 16px;font-size:.8rem;text-transform:none;letter-spacing:.2px;font-weight:600;position:sticky;top:0}
+td{padding:14px 16px;border-top:1px solid #edf1f8}
+tbody tr:nth-child(even) td{background:#fafcff}
+tr:hover td{background:#eef4ff!important}
+.badge{font-size:.78rem;padding:3px 11px;border-radius:999px;font-weight:600}
+.pill{padding:8px 16px;font-size:.85rem;font-family:var(--font)}
+.party-due-row,.recent-row{padding:13px 16px;border-radius:12px}
+.party-due-name,.recent-party{font-size:.98rem}
+.modal{padding:30px;border-radius:18px;max-width:520px}
+.toast{left:50%;right:auto;bottom:28px;transform:translate(-50%,70px);font-size:.95rem}
+.toast.show{transform:translate(-50%,0)}
+.tab-panel{animation:none}
+@media(max-width:700px){
+ header{padding:0 14px}.tab-bar{padding:8px 12px;top:60px}.main{padding:16px 12px 48px}
+ .summary-grid{grid-template-columns:1fr 1fr;gap:10px}.s-card{padding:14px}.s-value{font-size:1.4rem}
+ .box-body{padding:14px}.srch{width:100%}.btn{flex:1 1 auto;justify-content:center}
+ td,th{padding:11px 12px}.header-date{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* update popup */
+#updModal{display:none;position:fixed;inset:0;z-index:100000;background:rgba(15,23,42,.62);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:20px}
+#updModal.show{display:flex}
+.upd-box{background:#fff;border-radius:20px;padding:32px 30px;max-width:420px;width:100%;text-align:center;box-shadow:0 24px 60px rgba(15,23,42,.35)}
+.upd-ic{font-size:2.6rem}.upd-box h2{font-size:1.35rem;margin:8px 0 6px;color:#14213d}
+.upd-box p{color:#475569;font-size:.95rem}.upd-ver{margin:14px 0 22px;font-family:var(--mono);font-size:.85rem;background:#eef3fd;border-radius:10px;padding:10px;color:#1e3a8a}
+.upd-go{width:100%;min-height:50px;border:none;border-radius:12px;background:var(--blue-600);color:#fff;font:700 1.05rem var(--font);cursor:pointer}
+.upd-go:disabled{opacity:.7;cursor:wait}
+.upd-later{margin-top:14px;background:none;border:none;color:#64748b;font:500 .85rem var(--font);cursor:pointer;text-decoration:underline}
+.ver-btn{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#fff;border-radius:8px;padding:5px 11px;font:600 .72rem var(--mono);cursor:pointer}
+.ver-btn:hover{background:rgba(255,255,255,.2)}
+</style>
 </head>
 <body>
 
@@ -5257,6 +5321,61 @@ try {
 } catch(initErr) {
   console.error('[INIT] Error during page init:', initErr);
 }
+</script>
+
+<div id="updModal" role="alertdialog" aria-modal="true" aria-labelledby="updTitle">
+ <div class="upd-box">
+  <div class="upd-ic">🔄</div>
+  <h2 id="updTitle">Please update</h2>
+  <p>A newer version of this software is available. Update now to get the latest changes and fixes. Your data stays safe.</p>
+  <div class="upd-ver">This device: <b id="updOld"></b><br>Latest: <b id="updNew"></b></div>
+  <button class="upd-go" id="updBtn" onclick="hardUpdate()">Update now</button>
+  <button class="upd-later" onclick="updLater()">Remind me later</button>
+ </div>
+</div>
+<script>
+/* ===== AUTO-UPDATE CHECK =====
+   Every time you give a new file, raise BUILD (and LABEL) below.
+   Open the new file once: it publishes its BUILD to Firebase.
+   Every older system then shows "Please update" and refreshes on button press. */
+(function(){
+ const BUILD=2026121001, LABEL='v2026.12.10';
+ const $=id=>document.getElementById(id);
+ let remote=0, remoteLabel='', ref=null;
+ $('updOld').textContent=LABEL;
+ function show(){ if(sessionStorage.getItem('updLater')==String(remote))return;
+   $('updNew').textContent=remoteLabel||('build '+remote); $('updModal').classList.add('show'); }
+ function hide(){ $('updModal').classList.remove('show'); }
+ window.updLater=function(){ sessionStorage.setItem('updLater',String(remote)); hide(); };
+ window.hardUpdate=async function(){
+  const b=$('updBtn'); b.disabled=true; b.textContent='Updating…';
+  try{
+   if('serviceWorker' in navigator){ const rs=await navigator.serviceWorker.getRegistrations(); await Promise.all(rs.map(r=>r.unregister())); }
+   if(window.caches){ const ks=await caches.keys(); await Promise.all(ks.map(k=>caches.delete(k))); }
+  }catch(e){}
+  sessionStorage.removeItem('updLater');
+  const u=new URL(location.href); u.searchParams.set('v',remote||BUILD); u.searchParams.set('r',Date.now());
+  location.replace(u.toString());   /* hard refresh: fresh copy, saved data kept */
+ };
+ const btn=document.createElement('button'); btn.className='ver-btn'; btn.textContent=LABEL; btn.title='Check for updates';
+ btn.onclick=function(){ if(remote>BUILD){ sessionStorage.removeItem('updLater'); show(); } else if(typeof toast==='function'){ toast('✅ You have the latest version ('+LABEL+')','ok'); } };
+ const bar=document.querySelector('header > div:last-child'); if(bar) bar.prepend(btn);
+ (async function(){
+  try{
+   const cfg=JSON.parse(localStorage.getItem('dueLedgerFbConfig')||'null'); if(!cfg)return;
+   for(let i=0;!(window.firebase&&firebase.database);i++){ if(i>100)return; await new Promise(r=>setTimeout(r,100)); }
+   const app=firebase.apps.find(a=>a.name==='verwatch')||firebase.initializeApp(cfg,'verwatch');
+   ref=app.database().ref('dueledger/appVersion');
+   ref.on('value',s=>{
+    const v=s.val()||{}; remote=+v.build||0; remoteLabel=v.label||'';
+    if(remote>BUILD) show();
+    else{ hide();
+     if(BUILD>remote) ref.transaction(c=>(!c||(+c.build||0)<BUILD)?{build:BUILD,label:LABEL,at:Date.now()}:undefined);
+    }
+   });
+  }catch(e){ console.warn('[update-check]',e); }
+ })();
+})();
 </script>
 </body>
 </html>
